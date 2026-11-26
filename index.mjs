@@ -122,7 +122,7 @@ export async function main({ fetchImpl = fetch, pollMs = 20_000 } = {}) {
   const api = makeApi(input("api-url") || "https://app.botarmor.eu/api/v1", apiKey, fetchImpl);
 
   const body = {
-    system_prompt: systemPrompt.slice(0, 8000),
+    system_prompt: systemPrompt.slice(0, 16000),
     lang: input("lang") || "en",
     ...(levels.length ? { levels } : {}),
   };

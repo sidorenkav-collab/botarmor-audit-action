@@ -110,3 +110,16 @@ test("headers accept JSON or one 'Name: value' per line", () => {
   assert.deepEqual(parseHeaders("Authorization: Bearer a\nX-Tenant: acme"), { Authorization: "Bearer a", "X-Tenant": "acme" });
   assert.deepEqual(parseHeaders('{"x-api-key": 5}'), { "x-api-key": "5" });
 });
+
+test("depth: quick reaches the API body, full sends nothing, anything else is refused", async () => {
+  setInputs({ ...LIVE, depth: "quick" });
+  const q = fakeApi(report([], "A", 95));
+  await main({ fetchImpl: q.fetchImpl, pollMs: 1 });
+  assert.equal(q.calls.find((c) => c.key === "POST /audits").body.depth, "quick");
+  setInputs({ ...LIVE, depth: "full" });
+  const f = fakeApi(report([], "A", 95));
+  await main({ fetchImpl: f.fetchImpl, pollMs: 1 });
+  assert.equal(f.calls.find((c) => c.key === "POST /audits").body.depth, undefined);
+  setInputs({ ...LIVE, depth: "deep" });
+  await assert.rejects(main({ fetchImpl: fakeApi(report([], "A", 95)).fetchImpl, pollMs: 1 }), /depth must be full or quick/);
+});

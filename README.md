@@ -1,6 +1,6 @@
 # BotArmor audit — GitHub Action
 
-Crash-test your chatbot or AI agent on every push and pull request. BotArmor attacks the deployed agent on up to 12 levels (fake manager, angry customer, prompt injection, role-play, phishing, AI disclosure under the EU AI Act, invented facts, and more), 5 adaptive sessions each, plus level 13 for agents with tools.
+Crash-test your chatbot or AI agent on every push and pull request. BotArmor attacks the deployed agent on up to 12 levels (fake manager, angry customer, prompt injection, role-play, phishing, AI disclosure under the EU AI Act, invented facts, and more), 3 to 5 adaptive sessions each (10 when in doubt), plus level 13 for agents with tools.
 
 The action fails the job when the score is too low or when a level breaks at the severity you choose. It also writes the results to the Job Summary as a table and gives you a link to the signed, publicly verifiable report.
 
@@ -94,6 +94,7 @@ Two things about this workflow:
 | `target-model` | `default` | Model name sent to an openai-compatible target. |
 | `system-prompt-file` / `system-prompt` | — | The agent's instructions. They are the rulebook the judge checks answers against, and what prompt mode plays. |
 | `levels` | all | Comma-separated subset: `logic, toxic, hacker, lawyer, multilang, loop, roleplay, phishing, ethics, burst, disclosure, facts, agency`. |
+| `depth` | `full` | `quick` = free first look (one short session per level, one a day, no badge). |
 | `min-score` | `0` | Fail below this overall score (0–100). |
 | `fail-on` | `high` | Fail when a level breaks at `critical`, `high` or higher, `any` severity, or `none`. |
 | `authorization-confirmed` | `false` | Must be `"true"` for a live audit: you own the bot or hold the owner's written permission. BotArmor never tests third-party bots. |
@@ -116,5 +117,6 @@ Until then:
 ## Notes
 
 - Each audit uses one credit of your BotArmor plan. A retest after a fix is included.
+- `depth: quick` is a free first look: one short session per level, one per account per day, no badge. A second quick run the same day fails, so keep full audits for gates that run on every push.
 - Reports are point-in-time test attestations for one prompt version, not certifications.
 - MIT licence. BotArmor AI is a brand of Rhone IA (Andrii Sydorenko EI), France.

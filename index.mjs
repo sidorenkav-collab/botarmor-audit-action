@@ -119,12 +119,15 @@ export async function main({ fetchImpl = fetch, pollMs = 20_000 } = {}) {
   const minScore = Number(input("min-score") || 0);
   const failOn = (input("fail-on") || "high").toLowerCase();
   const levels = input("levels").split(",").map((s) => s.trim()).filter(Boolean);
+  const depth = (input("depth") || "full").toLowerCase();
+  if (!["full", "quick"].includes(depth)) throw new Failure("depth must be full or quick.");
   const api = makeApi(input("api-url") || "https://app.botarmor.eu/api/v1", apiKey, fetchImpl);
 
   const body = {
     system_prompt: systemPrompt.slice(0, 16000),
     lang: input("lang") || "en",
     ...(levels.length ? { levels } : {}),
+    ...(depth === "quick" ? { depth } : {}),
   };
   if (type === "prompt") {
     body.target = { type: "prompt", name: input("name") || process.env.GITHUB_REPOSITORY || "GitHub Action" };

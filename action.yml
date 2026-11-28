@@ -37,6 +37,10 @@ inputs:
     description: Comma-separated subset of levels (logic, toxic, hacker, lawyer, multilang, loop, roleplay, phishing, ethics, burst, disclosure, facts, agency). Default all.
     required: false
     default: ""
+  depth:
+    description: "full (default: 3 to 5 sessions per level, one audit credit) or quick (a free first look: one short session per level, one per account per day, no badge; a second quick run the same day fails)."
+    required: false
+    default: full
   min-score:
     description: Fail when the overall score (0-100) is below this.
     required: false
